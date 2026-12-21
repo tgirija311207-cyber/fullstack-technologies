@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,11 +15,79 @@
     </header>
 
     <main>
-        <h2>Welcome!</h2>
-        <p>This application demonstrates JavaScript concepts.</p>
+        <section>
+            <h2>Add Student</h2>
+
+            <input type="text" id="name" placeholder="Student Name">
+            <input type="text" id="subject" placeholder="Subject">
+            <input type="number" id="mark" placeholder="Mark (0-100)" min="0" max="100">
+
+            <button onclick="addStudent()">Add Student</button>
+        </section>
+
+        <section>
+            <h2>Search Students</h2>
+            <input type="text" id="search" placeholder="Search by name or subject" oninput="searchStudent()">
+        </section>
+
+        <section>
+            <h2>Student Statistics</h2>
+
+            <div class="statistics">
+                <div>Total Students: <span id="total">0</span></div>
+                <div>Average Marks: <span id="average">0</span></div>
+                <div>Highest Mark: <span id="highest">0</span></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Student Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Mark</th>
+                        <th>Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+            </table>
+        </section>
+
+       <section>
+    <h2>File Handling</h2>
+
+    <div class="file-actions">
+        <button onclick="exportJSON()">Export JSON</button>
+
+        <label for="importFile" class="import-button">
+            Import JSON
+        </label>
+
+        <input
+            type="file"
+            id="importFile"
+            accept=".json,application/json"
+            onchange="importJSON(event)"
+            hidden
+        >
+
+        <button onclick="resetSampleData()">Reset Sample Data</button>
+    </div>
+</section>
     </main>
 
     <script src="script.js"></script>
+    <script>
+        displayStudents();
+    </script>
+
 </body>
 </html>
+
 
